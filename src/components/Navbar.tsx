@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 import Button from './Button'
+import { useWatchlist } from '../hooks/useWatchlist'
 
 const navLinks = [
   { to: '/', label: 'Beranda' },
@@ -15,8 +16,22 @@ function Navbar() {
   // LOCAL STATE: membuka/menutup menu navigasi di layar ponsel.
   const [isMenuOpen, setIsMenuOpen] = useState(false)
 
+  // GLOBAL STATE: jumlah film di watchlist ikut berubah dari Context.
+  const { count } = useWatchlist()
+
   const closeMenu = () => setIsMenuOpen(false)
   const toggleMenu = () => setIsMenuOpen((open) => !open)
+
+  const renderLabel = (link: (typeof navLinks)[number]) => (
+    <>
+      {link.label}
+      {link.to === '/watchlist' && (
+        <span className="watchlist-badge" aria-label={`${count} film di watchlist`}>
+          {count}
+        </span>
+      )}
+    </>
+  )
 
   return (
     <header className="site-header">
@@ -37,7 +52,7 @@ function Navbar() {
               end={link.to === '/'}
               className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}
             >
-              {link.label}
+              {renderLabel(link)}
             </NavLink>
           ))}
         </nav>
@@ -75,7 +90,7 @@ function Navbar() {
               }
               onClick={closeMenu}
             >
-              {link.label}
+              {renderLabel(link)}
             </NavLink>
           ))}
           <Button href={portfolioUrl} variant="secondary" onClick={closeMenu}>
