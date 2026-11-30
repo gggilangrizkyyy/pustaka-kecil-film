@@ -14,6 +14,20 @@ Aplikasi pencarian film berbasis **React + TypeScript + Vite** dengan **React Ro
 - **Tema navy responsif** — grid 2 kolom mobile, 3–4 tablet, 4–6 desktop
 - **Loading / error / empty state** — skeleton loader, tombol "Coba lagi", empty state konsisten
 
+## Tangkapan Layar
+
+| Beranda | Katalog film |
+|---|---|
+| ![Beranda](docs/screenshots/01-beranda-desktop.png) | ![Katalog](docs/screenshots/02-katalog-desktop.png) |
+
+| Detail film | Watchlist |
+|---|---|
+| ![Detail](docs/screenshots/03-detail-desktop.png) | ![Watchlist](docs/screenshots/04-watchlist-desktop.png) |
+
+![Validasi form watchlist](docs/screenshots/05-validasi-form.png)
+
+Screenshot diambil dari aplikasi live dengan `node scripts/capture-screenshots.mjs`. Dokumentasi lengkap ada di [PENJELASAN.md](PENJELASAN.md).
+
 ## Teknologi
 
 - React 19 · TypeScript · Vite 8

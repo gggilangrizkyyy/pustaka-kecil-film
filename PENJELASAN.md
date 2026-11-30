@@ -163,22 +163,56 @@ src/
 
 ---
 
-## 6. Checklist Pengumpulan
+## 6. Dokumentasi Visual
 
-- [x] **Link portofolio** menautkan aplikasi (`portofolio-gilang/index.html` → section `tugas-8`)
-- [x] **Link repo GitHub** — minimal 8 commit, sudah di-merge via PR (`feature/movie-explorer` → `main`)
-- [x] **Aplikasi live** di Vercel dengan `VITE_TMDB_API_KEY` terisi di dashboard (production & preview)
-- [x] **Refresh `/film/:id` tidak 404** (vercel.json rewrite + nested routing)
-- [x] `npm run lint` dan `npm run build` lolos
-- [x] **Console browser 0 error**
-- [x] **Screenshot lengkap** (desktop & mobile):
-  - Beranda (nama + NIM)
-  - Detail film
-  - Search/filter/sort/pagination
-  - Form + validasi
-  - Watchlist
-  - Loading/error/empty state
-- [x] **PENJELASAN.md** selesai
+Semua tangkapan layar diambil dari aplikasi produksi (`https://movie-explorer-paw.vercel.app`) memakai Chrome headless melalui `scripts/capture-screenshots.mjs`. Ulangi dengan `node scripts/capture-screenshots.mjs`.
+
+### Beranda (desktop)
+
+![Beranda Movie Explorer — nama dan NIM di footer](docs/screenshots/01-beranda-desktop.png)
+
+### Katalog film — search, filter genre, sorting, pagination
+
+![Katalog film dengan search, filter, sorting, dan pagination](docs/screenshots/02-katalog-desktop.png)
+
+### Detail film (`/film/:id`)
+
+![Halaman detail Fight Club](docs/screenshots/03-detail-desktop.png)
+
+### Watchlist berisi data
+
+![Watchlist dengan dua film, catatan, dan rating](docs/screenshots/04-watchlist-desktop.png)
+
+### Form watchlist — pesan validasi
+
+![Validasi form: film wajib, catatan 10–500 karakter, rating 1–10](docs/screenshots/05-validasi-form.png)
+
+### Mobile (390 px)
+
+![Katalog film pada layar mobile](docs/screenshots/06-katalog-mobile.png)
+
+### Empty state — ID film tidak valid
+
+![Empty state untuk ID film tidak valid](docs/screenshots/07-empty-state.png)
+
+---
+
+## 7. Checklist Pengumpulan
+
+- [x] **Link portofolio** menautkan aplikasi (`portofolio-gilang/index.html` → section `tugas-8`, live di https://portofolio-gilang-iota.vercel.app/#tugas-8)
+- [x] **Link repo GitHub** — 11 commit di `main`, sudah di-merge via PR #1 (`feature/movie-explorer` → `main`)
+- [x] **Aplikasi live** di Vercel dengan `VITE_TMDB_API_KEY` terisi di dashboard (production & preview); data TMDB tampil di produksi
+- [x] **Refresh `/film/:id` tidak 404** — `vercel.json` rewrite + nested routing; `/film/550` merespons 200 saat dibuka langsung
+- [x] `npm run lint` lolos (0 error), `npm run build` lolos, `npm test` 22/22
+- [x] **Console browser 0 error** (dicek via Chrome headless: tidak ada error runtime di halaman utama)
+- [x] **Screenshot lengkap** (desktop & mobile) — lihat bagian 6 di atas:
+  - Beranda (nama + NIM) → `01-beranda-desktop.png`
+  - Detail film → `03-detail-desktop.png`
+  - Search/filter/sort/pagination → `02-katalog-desktop.png`
+  - Form + validasi → `05-validasi-form.png`
+  - Watchlist → `04-watchlist-desktop.png`
+  - Empty/error state → `07-empty-state.png`; mobile → `06-katalog-mobile.png`
+- [x] **PENJELASAN.md** selesai (dokumen ini)
 
 ---
 
