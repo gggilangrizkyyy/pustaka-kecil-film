@@ -200,7 +200,7 @@ Semua tangkapan layar diambil dari aplikasi produksi (`https://movie-explorer-pa
 ## 7. Checklist Pengumpulan
 
 - [x] **Link portofolio** menautkan aplikasi (`portofolio-gilang/index.html` → section `tugas-8`, live di https://portofolio-gilang-iota.vercel.app/#tugas-8)
-- [x] **Link repo GitHub** — 11 commit di `main`, sudah di-merge via PR #1 (`feature/movie-explorer` → `main`)
+- [x] **Link repo GitHub** — 13 commit di `main`, sudah di-merge via PR #1 (`feature/movie-explorer` → `main`)
 - [x] **Aplikasi live** di Vercel dengan `VITE_TMDB_API_KEY` terisi di dashboard (production & preview); data TMDB tampil di produksi
 - [x] **Refresh `/film/:id` tidak 404** — `vercel.json` rewrite + nested routing; `/film/550` merespons 200 saat dibuka langsung
 - [x] `npm run lint` lolos (0 error), `npm run build` lolos, `npm test` 22/22
