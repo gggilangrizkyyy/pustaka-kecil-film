@@ -1,13 +1,11 @@
-import { Link } from 'react-router-dom'
 import Button from '../components/Button'
 import EmptyState from '../components/EmptyState'
 import ErrorMessage from '../components/ErrorMessage'
 import Loader from '../components/Loader'
+import MovieGrid from '../components/MovieGrid'
 import { useFetch } from '../hooks/useFetch'
 import { getTrending } from '../services/movieService'
 import type { Movie } from '../types/movie'
-import { formatDate, formatRating } from '../utils/format'
-import { posterUrl } from '../utils/image'
 
 function Home() {
   // SERVER STATE: data film populer diambil lewat hook useFetch.
@@ -71,27 +69,7 @@ function Home() {
         )}
 
         {!isLoading && !error && movies.length > 0 && (
-          <div className="movie-grid">
-            {movies.slice(0, 8).map((movie) => {
-              const poster = posterUrl(movie.posterPath, 'w342')
-
-              return (
-                <Link className="movie-card" to={`/film/${movie.id}`} key={movie.id}>
-                  <div className="poster-block">
-                    {poster ? (
-                      <img src={poster} alt={`Poster ${movie.title}`} loading="lazy" />
-                    ) : (
-                      <span className="poster-fallback">ME</span>
-                    )}
-                  </div>
-                  <h3 className="movie-card__title">{movie.title}</h3>
-                  <p className="movie-card__meta">
-                    {formatDate(movie.releaseDate)} · ★ {formatRating(movie.voteAverage)}
-                  </p>
-                </Link>
-              )
-            })}
-          </div>
+          <MovieGrid movies={movies.slice(0, 8)} />
         )}
       </section>
     </section>

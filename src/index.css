@@ -752,3 +752,150 @@ button {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
+
+/* ---------- Fase 5: toolbar katalog & pagination ---------- */
+
+.movie-toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.field__label {
+  color: var(--slate-400);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.input {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: rgba(2, 6, 23, 0.55);
+  padding: 0.6rem 0.85rem;
+  color: #e2e8f0;
+}
+
+.input::placeholder {
+  color: rgba(148, 163, 184, 0.75);
+}
+
+.input:focus-visible {
+  border-color: var(--sky-400);
+  outline-offset: 1px;
+}
+
+.search-row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.search-row .input {
+  flex: 1;
+}
+
+.result-summary {
+  display: grid;
+  gap: 0.35rem;
+  margin-bottom: 1rem;
+  color: var(--slate-400);
+  font-size: 0.88rem;
+}
+
+.result-summary p {
+  margin: 0;
+}
+
+.result-note {
+  max-width: 72ch;
+  border-left: 2px solid rgba(56, 189, 248, 0.5);
+  padding-left: 0.75rem;
+  color: var(--slate-400);
+  line-height: 1.6;
+}
+
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  margin-top: 2rem;
+}
+
+.pagination .button {
+  padding: 0.55rem 0.85rem;
+  font-size: 0.85rem;
+}
+
+.pagination button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.pagination button:disabled:hover {
+  transform: none;
+}
+
+.pagination__page {
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--slate-300);
+  font-weight: 700;
+}
+
+.pagination__page:hover {
+  background: rgba(56, 189, 248, 0.12);
+  color: var(--sky-300);
+}
+
+.pagination__page.is-active {
+  border-color: transparent;
+  background: linear-gradient(135deg, var(--sky-400), #0ea5e9);
+  color: #082f49;
+}
+
+.pagination__gap {
+  color: var(--slate-400);
+}
+
+.movie-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.35rem;
+}
+
+@media (max-width: 900px) {
+  .movie-toolbar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .movie-toolbar .field--search {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 520px) {
+  .movie-toolbar {
+    grid-template-columns: 1fr;
+  }
+
+  .button {
+    width: 100%;
+  }
+}
