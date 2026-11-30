@@ -1,16 +1,28 @@
-/*
- * App.tsx
- * -----------------------------------------------------------------------------
- * Versi sementara untuk Fase 2.
- * Akan diganti dengan konfigurasi React Router di Fase 3.
- */
+import { Route, Routes } from 'react-router-dom'
+import Layout from './layouts/Layout'
+import About from './pages/About'
+import Home from './pages/Home'
+import MovieDetail from './pages/MovieDetail'
+import Movies from './pages/Movies'
+import NotFound from './pages/NotFound'
+import Watchlist from './pages/Watchlist'
+
 function App() {
+  // NESTED ROUTE: Layout menjadi induk untuk semua halaman.
+  // DYNAMIC ROUTE: /film/:id dibaca oleh halaman MovieDetail.
   return (
-    <main>
-      <h1>Movie Explorer React</h1>
-      <p>Gilang Rizky Ramadhan — NIM 1247050049</p>
-      <p>Setup Vite + React + TypeScript + React Router berhasil.</p>
-    </main>
+    <Routes>
+      <Route element={<Layout />}>
+        <Route index element={<Home />} />
+        <Route path="film">
+          <Route index element={<Movies />} />
+          <Route path=":id" element={<MovieDetail />} />
+        </Route>
+        <Route path="watchlist" element={<Watchlist />} />
+        <Route path="tentang" element={<About />} />
+        <Route path="*" element={<NotFound />} />
+      </Route>
+    </Routes>
   )
 }
 
