@@ -753,6 +753,12 @@ button {
   }
 }
 
+@media (min-width: 1400px) {
+  .movie-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
 /* ---------- Fase 5: toolbar katalog & pagination ---------- */
 
 .movie-toolbar {
