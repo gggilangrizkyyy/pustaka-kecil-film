@@ -185,7 +185,7 @@ src/
 ## Link Penting
 
 - **Aplikasi (Vercel):** https://movie-explorer-paw.vercel.app
-- **Repo GitHub:** https://github.com/gggilangrizkyyy/pustaka-kecil-film/tree/main/feature/movie-explorer
+- **Repo GitHub:** https://github.com/gggilangrizkyyy/pustaka-kecil-film (branch `main`, hasil merge PR #1)
 - **Portofolio:** https://portofolio-gilang-iota.vercel.app/#tugas-8
 
 ---

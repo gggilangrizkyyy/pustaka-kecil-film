@@ -2,6 +2,10 @@
 
 Aplikasi pencarian film berbasis **React + TypeScript + Vite** dengan **React Router**, **Context API**, dan integrasi **TMDB API**.
 
+- **Live:** https://movie-explorer-paw.vercel.app
+- **Repo:** https://github.com/gggilangrizkyyy/pustaka-kecil-film
+- **Portofolio:** https://portofolio-gilang-iota.vercel.app/#tugas-8
+
 ## Fitur Utama
 
 - **Katalog film** (`/film`) — search, filter genre, sorting, pagination; state tersimpan di URL (`useSearchParams`)
@@ -48,7 +52,7 @@ src/
 ```bash
 # 1. Clone & install
 git clone https://github.com/gggilangrizkyyy/pustaka-kecil-film.git
-cd pustaka-kecil-film/movie-explorer
+cd pustaka-kecil-film
 npm install
 
 # 2. Salin .env.example → .env, isi VITE_TMDB_API_KEY
