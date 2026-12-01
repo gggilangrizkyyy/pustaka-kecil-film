@@ -22,14 +22,19 @@ function Pagination({ page, totalPages, onPageChange }: PaginationProps) {
 
   return (
     <nav className="pagination" aria-label="Navigasi halaman">
+      <span className="sr-only" aria-live="polite">
+        Halaman {page} dari {lastPage}
+      </span>
+
       <button
-        className="button button--secondary"
+        className="button button--secondary pagination__nav"
         type="button"
         aria-label="Halaman sebelumnya"
         disabled={page <= 1}
         onClick={() => onPageChange(page - 1)}
       >
-        ← Sebelumnya
+        <span aria-hidden="true">←</span>
+        <span className="pagination__label">Sebelumnya</span>
       </button>
 
       {start > 1 && <span className="pagination__gap">…</span>}
@@ -50,13 +55,14 @@ function Pagination({ page, totalPages, onPageChange }: PaginationProps) {
       {end < lastPage && <span className="pagination__gap">…</span>}
 
       <button
-        className="button button--secondary"
+        className="button button--secondary pagination__nav"
         type="button"
         aria-label="Halaman berikutnya"
         disabled={page >= lastPage}
         onClick={() => onPageChange(page + 1)}
       >
-        Berikutnya →
+        <span className="pagination__label">Berikutnya</span>
+        <span aria-hidden="true">→</span>
       </button>
     </nav>
   )

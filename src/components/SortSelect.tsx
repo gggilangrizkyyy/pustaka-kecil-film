@@ -8,7 +8,7 @@ interface SortSelectProps {
 
 function SortSelect({ value, onChange }: SortSelectProps) {
   return (
-    <div className="field">
+    <div className="field field--sort">
       <label className="field__label" htmlFor="sort-select">
         Urutkan
       </label>

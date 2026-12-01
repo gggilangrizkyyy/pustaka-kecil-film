@@ -72,7 +72,7 @@ const goto = async (page, path, selector) => {
 // 1. Beranda (desktop, satu halaman penuh — memuat nama & NIM di footer)
 {
   const page = await newPage(DESKTOP)
-  await goto(page, '/', '.hero, h1')
+  await goto(page, '/', '.hero-banner')
   await save(page, '01-beranda-desktop.png', true)
   await page.close()
 }
@@ -89,7 +89,7 @@ const goto = async (page, path, selector) => {
 // 3. Detail film (dynamic route /film/:id)
 {
   const page = await newPage(DESKTOP)
-  await goto(page, '/film/550', '.detail-content h1')
+  await goto(page, '/film/550', '.detail-layout h1')
   await save(page, '03-detail-desktop.png')
   await page.close()
 }

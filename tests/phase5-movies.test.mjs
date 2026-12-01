@@ -61,6 +61,6 @@ test('Fase 5: Movies memakai debounce, komponen status, dan pagination', () => {
   assert.match(movies, /filtersAppliedClientSide|client-side|di browser/i)
 })
 
-test('Fase 5: Home memakai MovieGrid yang sama', () => {
-  assert.match(read('src/pages/Home.tsx'), /MovieGrid/)
+test('Fase 5: Home memakai grid/baris film yang sama', () => {
+  assert.match(read('src/pages/Home.tsx'), /MovieGrid|MovieRow/)
 })

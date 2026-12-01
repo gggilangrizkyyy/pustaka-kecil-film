@@ -77,6 +77,15 @@ export async function getTrending(signal?: AbortSignal): Promise<Movie[]> {
   return data.results.map(mapMovie)
 }
 
+export async function getUpcoming(signal?: AbortSignal): Promise<Movie[]> {
+  const data = await tmdbRequest<RawMoviePage>(
+    '/movie/upcoming',
+    { region: 'ID' },
+    signal,
+  )
+  return data.results.map(mapMovie)
+}
+
 export async function discoverMovies(
   query: MovieQuery = {},
   signal?: AbortSignal,

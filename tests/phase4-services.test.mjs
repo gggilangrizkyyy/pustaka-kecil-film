@@ -72,7 +72,7 @@ test('Fase 4: file hook, utilitas, dan komponen status tersedia', () => {
 })
 
 test('Fase 4: halaman data memakai hook fetching dan komponen status', () => {
-  for (const page of ['Home', 'Movies', 'MovieDetail']) {
+  for (const page of ['Movies', 'MovieDetail']) {
     const source = read(`src/pages/${page}.tsx`)
 
     assert.match(source, /useFetch|useMovies|useMovieDetail/)
@@ -80,4 +80,15 @@ test('Fase 4: halaman data memakai hook fetching dan komponen status', () => {
     assert.match(source, /ErrorMessage/)
     assert.match(source, /EmptyState/)
   }
+
+  // Beranda dipecah menjadi HeroBanner + MovieRow; komponen status yang sama
+  // dipakai MovieRow untuk memuat, gagal, dan kosong.
+  const home = read('src/pages/Home.tsx')
+  const row = read('src/components/MovieRow.tsx')
+
+  assert.match(home, /useFetch/)
+  assert.match(home, /MovieRow/)
+  assert.match(row, /Loader/)
+  assert.match(row, /ErrorMessage/)
+  assert.match(row, /EmptyState/)
 })

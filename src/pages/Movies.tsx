@@ -84,7 +84,9 @@ function Movies() {
     <section className="page container">
       <div className="page-header">
         <p className="eyebrow">Katalog film</p>
-        <h1>Daftar Film</h1>
+        <h1>
+          Daftar <strong>Film</strong>
+        </h1>
         <p className="page-description">
           Cari film, saring berdasarkan genre, urutkan sesuai keinginan, lalu
           pindah halaman. Semua filter tersimpan di URL.
@@ -101,7 +103,7 @@ function Movies() {
         />
         <SortSelect value={sortBy} onChange={handleSortChange} />
         <button
-          className="button button--ghost"
+          className="button button--ghost toolbar-reset"
           type="button"
           disabled={!hasActiveFilters}
           onClick={() => setSearchParams(new URLSearchParams())}
@@ -111,10 +113,15 @@ function Movies() {
       </div>
 
       <div className="result-summary" role="status" aria-live="polite">
-        <p>
-          {isLoading
-            ? 'Memuat film…'
-            : `${totalResults.toLocaleString('id-ID')} film ditemukan${isSearchMode ? ` untuk “${query.trim()}”` : ''}.`}
+        <p className="result-summary__count">
+          {isLoading ? (
+            'Memuat film…'
+          ) : (
+            <>
+              <strong>{totalResults.toLocaleString('id-ID')}</strong> film ditemukan
+              {isSearchMode ? ` untuk “${query.trim()}”` : ''}.
+            </>
+          )}
         </p>
         {filtersAppliedClientSide && (
           <p className="result-note">
@@ -123,6 +130,8 @@ function Movies() {
           </p>
         )}
       </div>
+
+      <h2 className="sr-only">Hasil daftar film</h2>
 
       {isLoading && <Loader label="Memuat daftar film…" />}
 

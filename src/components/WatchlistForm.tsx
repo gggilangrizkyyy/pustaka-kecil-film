@@ -73,71 +73,73 @@ export default function WatchlistForm() {
 
   return (
     <form className="watchlist-form" onSubmit={handleSubmit} noValidate>
-      <div className="field field--form">
-        <label className="field__label" htmlFor="watchlist-movie">
-          Film wajib dipilih
-        </label>
-        <select
-          id="watchlist-movie"
-          className="input"
-          value={draft.movieId ?? ''}
-          onChange={(e) => {
-            const value = Number(e.target.value)
-            setDraft((prev) => ({ ...prev, movieId: value === 0 ? null : value }))
-          }}
-        >
-          <option value="">Pilih film</option>
-          <option value="1">Film 1</option>
-          <option value="2">Film 2</option>
-          <option value="3">Film 3</option>
-        </select>
-        {errors.movieId && (
-          <div className="error-message" role="alert">
-            {errors.movieId}
-          </div>
-        )}
-      </div>
-
-      <div className="field field--form">
-        <label className="field__label" htmlFor="watchlist-note">
-          Catatan pribadi
-        </label>
-        <textarea
-          id="watchlist-note"
-          className="input"
-          value={draft.note}
-          onChange={(e) => setDraft((prev) => ({ ...prev, note: e.target.value }))}
-          placeholder="Catat perhatianan, rating, atau cerita singkat…"
-          rows={5}
-        />
-        {errors.note && (
-          <div className="error-message" role="alert">{errors.note}</div>
-        )}
-      </div>
-
-      <div className="field field--form">
-        <label className="field__label" htmlFor="watchlist-rating">
-          Rating pribadi (1–10)
-        </label>
-        <div className="rating-input">
-          <input
-            id="watchlist-rating"
-            type="number"
+      <div className="form-grid">
+        <div className="field field--form">
+          <label className="field__label" htmlFor="watchlist-movie">
+            Film
+          </label>
+          <select
+            id="watchlist-movie"
             className="input"
-            min="1"
-            max="10"
-            step="1"
-            value={draft.rating ?? ''}
-            onChange={(e) => setDraft((prev) => ({ ...prev, rating: e.target.value === '' ? null : Number(e.target.value) }))}
-            placeholder="Isi angka"
-          />
+            value={draft.movieId ?? ''}
+            onChange={(e) => {
+              const value = Number(e.target.value)
+              setDraft((prev) => ({ ...prev, movieId: value === 0 ? null : value }))
+            }}
+          >
+            <option value="">Pilih film</option>
+            <option value="1">Film 1</option>
+            <option value="2">Film 2</option>
+            <option value="3">Film 3</option>
+          </select>
+          {errors.movieId && (
+            <div className="error-message" role="alert">
+              {errors.movieId}
+            </div>
+          )}
         </div>
-        {errors.rating && (
-          <div className="error-message" role="alert">{errors.rating}</div>
-        )}
+
+        <div className="field field--form">
+          <label className="field__label" htmlFor="watchlist-rating">
+            Rating pribadi (1–10)
+          </label>
+          <div className="rating-input">
+            <input
+              id="watchlist-rating"
+              type="number"
+              className="input"
+              min="1"
+              max="10"
+              step="1"
+              value={draft.rating ?? ''}
+              onChange={(e) => setDraft((prev) => ({ ...prev, rating: e.target.value === '' ? null : Number(e.target.value) }))}
+              placeholder="Isi angka"
+            />
+          </div>
+          {errors.rating && (
+            <div className="error-message" role="alert">{errors.rating}</div>
+          )}
+        </div>
+
+        <div className="field field--form form-grid__full">
+          <label className="field__label" htmlFor="watchlist-note">
+            Catatan pribadi
+          </label>
+          <textarea
+            id="watchlist-note"
+            className="input"
+            value={draft.note}
+            onChange={(e) => setDraft((prev) => ({ ...prev, note: e.target.value }))}
+            placeholder="Catat perhatian, rating, atau cerita singkat…"
+            rows={5}
+          />
+          {errors.note && (
+            <div className="error-message" role="alert">{errors.note}</div>
+          )}
+        </div>
       </div>
 
-      <div className="field field--form">
+      <div className="form-actions">
         <button type="submit" className="button button--primary">
           Simpan catatan
         </button>

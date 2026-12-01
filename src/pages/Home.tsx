@@ -1,78 +1,68 @@
-import Button from '../components/Button'
-import EmptyState from '../components/EmptyState'
-import ErrorMessage from '../components/ErrorMessage'
-import Loader from '../components/Loader'
-import MovieGrid from '../components/MovieGrid'
+import HeroBanner from '../components/HeroBanner'
+import MovieRow from '../components/MovieRow'
 import { useFetch } from '../hooks/useFetch'
-import { getTrending } from '../services/movieService'
-import type { Movie } from '../types/movie'
+import { discoverMovies, getTrending, getUpcoming } from '../services/movieService'
+import type { Movie, PaginatedResponse } from '../types/movie'
 
 function Home() {
-  // SERVER STATE: data film populer diambil lewat hook useFetch.
-  const { data, isLoading, error, retry } = useFetch<Movie[]>(
-    (signal) => getTrending(signal),
+  // SERVER STATE: tiga daftar paralel untuk hero dan baris poster.
+  const trending = useFetch<Movie[]>((signal) => getTrending(signal), [])
+  const topRated = useFetch<PaginatedResponse<Movie>>(
+    (signal) => discoverMovies({ sortBy: 'vote_average.desc', page: 1 }, signal),
     [],
   )
+  const upcoming = useFetch<Movie[]>((signal) => getUpcoming(signal), [])
 
-  const movies = data ?? []
+  const trendingMovies = trending.data ?? []
+  const topRatedMovies = topRated.data?.results ?? []
+  const upcomingMovies = upcoming.data ?? []
+
+  // Hero memilih film tren yang punya backdrop dan sudah punya ulasan;
+  // film yang belum rilis tidak cocok jadi banner utama.
+  const heroMovie =
+    trendingMovies.find((movie) => movie.backdropPath && movie.voteCount >= 100) ??
+    trendingMovies.find((movie) => movie.backdropPath) ??
+    trendingMovies[0] ??
+    null
+
+  const rowMovies = (list: Movie[]) => list.slice(0, 12)
 
   return (
-    <section className="page container">
-      <div className="hero">
-        <div className="hero-copy">
-          <p className="eyebrow">Pengembangan Aplikasi Web — Pertemuan 8</p>
-          <h1 className="hero-title">
-            Jelajahi film favoritmu dalam satu tempat.
-          </h1>
-          <p className="hero-subtitle">
-            Halo, saya <strong>Gilang Rizky Ramadhan</strong> (NIM 1247050049).
-            Aplikasi ini memakai React Router, Context, dan data TMDB untuk
-            mencari film, menyusun watchlist, serta menyimpan catatan pribadi.
-          </p>
-          <div className="button-row">
-            <Button to="/film">Mulai jelajahi</Button>
-            <Button to="/tentang" variant="secondary">
-              Tentang aplikasi
-            </Button>
-          </div>
-        </div>
-        <div className="hero-visual">
-          <div className="poster-stack">
-            <span className="poster poster--one" />
-            <span className="poster poster--two" />
-            <span className="poster poster--three" />
-          </div>
-          <p className="visual-caption">Film populer akan tampil di sini.</p>
-        </div>
+    <div className="home">
+      <HeroBanner movie={heroMovie} isLoading={trending.isLoading} />
+
+      <div className="container home-rows">
+        <MovieRow
+          eyebrow="Sedang tayang"
+          title="Tren minggu ini"
+          movies={rowMovies(trendingMovies)}
+          isLoading={trending.isLoading}
+          error={trending.error}
+          onRetry={trending.retry}
+          viewAllTo="/film"
+        />
+
+        <MovieRow
+          eyebrow="Pilihan terbaik"
+          title="Rating tertinggi"
+          movies={rowMovies(topRatedMovies)}
+          isLoading={topRated.isLoading}
+          error={topRated.error}
+          onRetry={topRated.retry}
+          viewAllTo="/film?sort=vote_average.desc"
+        />
+
+        <MovieRow
+          eyebrow="Belum rilis"
+          title="Segera tayang"
+          movies={rowMovies(upcomingMovies)}
+          isLoading={upcoming.isLoading}
+          error={upcoming.error}
+          onRetry={upcoming.retry}
+          viewAllTo="/film"
+        />
       </div>
-
-      <section className="home-section">
-        <header className="section-heading">
-          <div>
-            <p className="eyebrow">Sedang tayang</p>
-            <h2>Film populer minggu ini</h2>
-          </div>
-          <Button to="/film" variant="ghost">
-            Lihat semua film
-          </Button>
-        </header>
-
-        {isLoading && <Loader label="Memuat film populer…" />}
-
-        {!isLoading && error && <ErrorMessage message={error} onRetry={retry} />}
-
-        {!isLoading && !error && movies.length === 0 && (
-          <EmptyState
-            title="Belum ada film populer"
-            description="Coba muat ulang halaman beberapa saat lagi."
-          />
-        )}
-
-        {!isLoading && !error && movies.length > 0 && (
-          <MovieGrid movies={movies.slice(0, 8)} />
-        )}
-      </section>
-    </section>
+    </div>
   )
 }
 
