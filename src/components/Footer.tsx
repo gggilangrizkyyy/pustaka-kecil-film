@@ -5,7 +5,7 @@ function Footer() {
     <footer className="site-footer">
       <div className="footer-inner">
         <div className="footer-brand">
-          <p className="footer-brand__line">Movie Explorer</p>
+          <p className="footer-brand__line">Pustaka Kecil Film</p>
           <p>
             Penjelajah film sederhana dengan React, React Router, Context, dan data
             TMDB.

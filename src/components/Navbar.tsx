@@ -83,10 +83,10 @@ function Navbar() {
         <div className="nav-container">
           <Link className="brand" to="/" onClick={closeMenu}>
             <span className="brand-mark" aria-hidden="true">
-              ME
+              PK
             </span>
             <span className="brand-copy">
-              <strong>Movie Explorer</strong>
+              <strong>Pustaka Kecil Film</strong>
               <small>Gilang Rizky Ramadhan</small>
             </span>
           </Link>

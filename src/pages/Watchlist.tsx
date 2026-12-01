@@ -51,7 +51,7 @@ function Watchlist() {
                     {poster ? (
                       <img src={poster} alt={`Poster ${item.title}`} />
                     ) : (
-                      <span className="poster-fallback">ME</span>
+                      <span className="poster-fallback">PK</span>
                     )}
                   </div>
 

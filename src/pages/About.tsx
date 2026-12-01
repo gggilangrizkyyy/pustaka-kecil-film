@@ -3,7 +3,7 @@ function About() {
     <section className="page container">
       <div className="page-header">
         <p className="eyebrow">Tentang aplikasi</p>
-        <h1>Movie Explorer React</h1>
+        <h1>Pustaka Kecil Film</h1>
       </div>
 
       <div className="panel about-panel">
@@ -14,7 +14,7 @@ function About() {
         </p>
         <ul>
           <li>React + Vite + TypeScript + React Router</li>
-          <li>CSS biasa dengan tema biru tua</li>
+          <li>CSS biasa dengan tema gelap sinematik</li>
           <li>Data film dari TMDB API</li>
         </ul>
       </div>

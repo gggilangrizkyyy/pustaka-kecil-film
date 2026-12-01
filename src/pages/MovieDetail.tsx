@@ -137,7 +137,7 @@ function MovieDetail() {
               {poster ? (
                 <img src={poster} alt={`Poster ${movie.title}`} />
               ) : (
-                <span className="poster-fallback">ME</span>
+                <span className="poster-fallback">PK</span>
               )}
             </div>
 

@@ -1,4 +1,4 @@
-# Movie Explorer React
+# Pustaka Kecil Film
 
 Aplikasi pencarian film berbasis **React + TypeScript + Vite** dengan **React Router**, **Context API**, dan integrasi **TMDB API**.
 

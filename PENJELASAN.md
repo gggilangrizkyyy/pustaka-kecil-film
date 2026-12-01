@@ -1,6 +1,6 @@
-# Penjelasan Konsep React — Movie Explorer
+# Penjelasan Konsep React - Pustaka Kecil Film
 
-Dokumen ini merangkum implementasi konsep React yang dipakai dalam aplikasi **Movie Explorer** (tugas Pengembangan Aplikasi Web Pertemuan 8).
+Dokumen ini merangkum implementasi konsep React yang dipakai dalam aplikasi **Pustaka Kecil Film** (tugas Pengembangan Aplikasi Web Pertemuan 8).
 
 ---
 
@@ -169,7 +169,7 @@ Semua tangkapan layar diambil dari aplikasi produksi (`https://movie-explorer-pa
 
 ### Beranda (desktop)
 
-![Beranda Movie Explorer — nama dan NIM di footer](docs/screenshots/01-beranda-desktop.png)
+![Beranda Pustaka Kecil Film - nama dan NIM di footer](docs/screenshots/01-beranda-desktop.png)
 
 ### Katalog film — search, filter genre, sorting, pagination
 
